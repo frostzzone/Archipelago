@@ -10,7 +10,7 @@ from worlds.AutoWorld import World
 from . import items, locations, regions, rules#, web_world
 from . import options as beatblock_options
 
-from .data import game_name, origin_region, ranks_list, levels_list, marathons, achivement_list, tangent_list
+from .data import game_name, origin_region, ranks_list, levels_list, marathons, achivement_list, tangent_list, inversed_game
 
 class BeatblockWorld(World):
     """
@@ -22,7 +22,6 @@ class BeatblockWorld(World):
     options_dataclass = beatblock_options.BeatblockOptions
     options: beatblock_options.BeatblockOptions
 
-    # These dont work, fix them
     location_name_to_id = locations.LOCATION_TO_ID
     item_name_to_id = items.ITEM_NAME_TO_ID
 
@@ -52,13 +51,14 @@ class BeatblockWorld(World):
         return self.fill_json_data()
     
     def fill_json_data(self) -> Mapping[str, Any]:
-        # Get of the custom levels here ig
+        # Get of the custom levels here ig or somthing
 
         base_data = {
             "death_link": bool(self.options.deathlink),
 
             "target_rank": ranks_list[self.options.target_rank.value],
             "goal_level": levels_list[self.options.goal_level.value],
+            "goal_atom": inversed_game[levels_list[self.options.goal_level.value]],
             "goal_rank": ranks_list[self.options.goal_rank.value],
 
             "ranksanity": bool(self.options.ranksanity),
@@ -80,7 +80,17 @@ class BeatblockWorld(World):
             "items": json.dumps(items.ITEM_ID_TO_NAME),
 
             # { "intro": 1000 }
-            "atom_keys": json.dumps({"square": 1000, "mine": 1001, "bounce": 1002, "inverse": 1003, "side": 1004, "challenge": 1005, "extra": 1006, "collab": 1007}),
+            "atom_keys": json.dumps({
+                "square": 1000,
+                "mine": 1001,
+                "bounce": 1002,
+                "inverse": 1003,
+                "side": 1004,
+                "fusion": 1005,
+                "master": 1006,
+                "collab": 1007,
+                "extra": 1008
+                }),
 
             # "custom_levels": self.options.custom_levels,
         }

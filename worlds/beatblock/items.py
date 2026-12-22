@@ -68,6 +68,7 @@ def create_item_with_correct_classification(world: BeatblockWorld, name: str) ->
     return BeatblockItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
 
 def create_all_items(world: BeatblockWorld) -> None:
+    
     STARTING_ATOM = world.random.choice(atom_list)
 
     # make sure level cant be tutorial OR the goal level

@@ -33,6 +33,7 @@ def create_all_regions(world: BeatblockWorld) -> None:
     fusion_atom = Region("Fusion", world.player, world.multiworld)
     master_atom = Region("Master", world.player, world.multiworld)
     collab_atom = Region("Collab", world.player, world.multiworld)
+    extra_atom = Region("Extra", world.player, world.multiworld)
 
     regions = [
         game_region,
@@ -43,7 +44,8 @@ def create_all_regions(world: BeatblockWorld) -> None:
         sides_atom,
         fusion_atom,
         master_atom,
-        collab_atom
+        collab_atom,
+        extra_atom
     ]
 
     if world.options.fishsanity.value:
@@ -63,6 +65,7 @@ def connect_regions(world: BeatblockWorld) -> None:
     fusion_atom = world.get_region("Fusion")
     master_atom = world.get_region("Master")
     collab_atom = world.get_region("Collab")
+    extra_atom = world.get_region("Extra")
 
     game_region.connect(intro_atom, "Intro atom", lambda state: state.has("Intro Key", world.player))
     game_region.connect(mines_atom, "Mines atom", lambda state: state.has("Mines Key", world.player))
@@ -72,6 +75,7 @@ def connect_regions(world: BeatblockWorld) -> None:
     game_region.connect(fusion_atom, "Fusion atom", lambda state: state.has("Fusion Key", world.player))
     game_region.connect(master_atom, "Master atom", lambda state: state.has("Master Key", world.player))
     game_region.connect(collab_atom, "Collab atom", lambda state: state.has("Collab Key", world.player))
+    game_region.connect(extra_atom, "Extra atom", lambda state: state.has("Extra Key", world.player))
 
     if world.options.fishsanity.value:
         fishing_room = world.get_region("Fishing")

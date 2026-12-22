@@ -17,6 +17,8 @@ from .data import game_name, origin_region, levels_list, ranks_list, amount_of_f
 
 # TODO: custom levels... maybe "Utils.parse_yaml"??
 
+# print(Utils.parse_yaml)
+
 # Buh, levles
 level_dict = {} # { location_name: { atom_name: "BLAH" , checks: [ Check, Check, ...]}}
 
